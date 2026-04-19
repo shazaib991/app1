@@ -6,11 +6,15 @@ if (!process.env.mongodb_uri) {
 }
 
 const connectToDatabase = async () => {
+	if (mongoose.connection.readyState >= 1) {
+		return; // Already connected
+	}
+
 	try {
 		await mongoose.connect(process.env.mongodb_uri);
 	} catch (error) {
 		console.error("error connecting to database", error);
-		process.exit(1);
+		throw error; // Let the caller handle it (e.g. middleware) instead of hard crashing Vercel
 	}
 };
 

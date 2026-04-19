@@ -25,9 +25,11 @@ app.get("/", (req, res) => {
 	res.send("hello world");
 });
 
+// Initialize the database connection (important for serverless environments)
+connectToDatabase();
+
 app.listen(port, async () => {
 	console.log("app is running on port " + port);
-	await connectToDatabase();
 });
 
 export default app;
